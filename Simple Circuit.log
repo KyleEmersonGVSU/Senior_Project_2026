@@ -1,0 +1,15 @@
+LTspice 26.0.1 for Windows
+Circuit: C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\Simple Circuit.net
+Start Time: Tue Feb 24 12:35:09 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = modified trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.480 seconds.
+
+Files loaded:
+C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\Simple Circuit.net
+C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\PSMN2R8-40YSD_LTspice_V1.lib
+

@@ -1,0 +1,9 @@
+LTspice 26.0.1 for Windows
+Circuit: C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\Pulsing Power Supply.net
+Start Time: Tue Feb 24 12:29:43 2026
+C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\Pulsing Power Supply.net(9): This sub-circuit name is not defined.
+X§U1 Vdd N001 0 NC_02 NC_03 PSMN2R8-40YSD_LTspice_V1 PSMN2R8-40YSD_LTspice_V1 ;§pnba D)G)S)Tj)Tcase
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\kylem\OneDrive\Desktop\Winter 2026\Senior Project\Pulsing Power Supply.net(5): Sub-circuit name listed twice. This is most likely because the corresponding symbol contains the name in more than one attribute.
+X§U2 Pulse 0 0 N001 NC_01 VCC VOxHx60 VOxHx60 ;§pnba DA)DK)GND)VO)VE)VCC
+                                      ^^^^^^^

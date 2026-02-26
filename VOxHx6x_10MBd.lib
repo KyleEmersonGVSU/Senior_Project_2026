@@ -1,0 +1,117 @@
+***************************************************
+* Library of 10MBd HighSpeed Optocoupler VOxHx6x
+* Copyright VISHAY, Inc. 2023 All Rights Reserved.
+***************************************************
+***************************************************
+** Spice Models of Vishay optocouplers 
+** High speed 10 MBd
+** VOH260, VOH263, VOIH060, VOIH063, VOWH260
+***************************************************
+**
+***************************************************
+**  enable-high, NMOS output
+**  --  VOH260, VOIH060, VOWH260 --- 
+***************************************************
+**
+** Model Node - Symbol - Pin
+** 1 (DA)       A         2
+** 2 (DK)       K         3
+** 3 (GND)    GND         5
+** 4 (VO)      VO         6
+** 5 (VE)      VE         7
+** 6 (VCC)    VCC         8
+**
+*$
+.SUBCKT VOxHx60  DA DK GND VO VE VCC
+D1 DA 6 DEMIT
+V1 6 DK 0
+R3 7 GND 1k
+S2 VCC VCCmax VCC GND SW2
+S1 VCCmax VCCmin VCC GND SW1
+W1 VCCmin 7 V1 I_SW1
+R4 9 8 5k
+B1 8 GND V=delay(v(7)-v(GND), 20n)
+MQ1 VO 9 GND GND MOST1 l=2u w=9.7m
+S3 9 GND 3 GND SW3
+S4 VCC VE VE GND SW4
+R1 3 VE 5k
+.MODEL    DEMIT   D
++IS=1.69341E-12 RS=2.5 N=2.4  XTI=4
++EG=1.52436 CJO=1.80001E-11 VJ=0.75 M=0.5 FC=0.5
+.MODEL MOST1 NMOS (LEVEL=3 KP=25U VTO=2 RD=28 )
+.MODEL I_SW1 CSW (Roff=1e6 Ron=1 IT=4.9m IH=0.1m)
+.MODEL SW1 SW(Ron=0.1 Roff=1Meg Vt=2.6)
+.MODEL SW2 SW(Ron=1Meg Roff=0.1 Vt=5.6)
+.MODEL SW3 SW(Ron=1Meg Roff=1.6k Vt=1.4 Vh=0.5)
+.MODEL SW4 SW(Ron=5k Roff=1Meg Vt=0.8)
+.ENDS
+*$
+***************************************************
+**  dual channel, NMOS output
+**  --  VOH263, VOIH063 --- 
+***************************************************
+**
+** Model Node - Symbol - Pin
+** 1 (A1)       A1        1
+** 2 (K1)       C1        2
+** 3 (K2)       C2        3
+** 4 (A2)       A2        4
+** 5 (GND)      GND       5
+** 6 (VO2)      VO2       6
+** 7 (VO1)      VO1       7
+** 8 (VCC)      VCC       8
+**
+.SUBCKT VOxHx63 A1 K1 K2 A2 GND VO2 VO1 VCC
+** CHANNEL 1 **
+D11 A1 61 DEMIT
+V11 61 K1 0
+R31 71 GND 1k
+S21 VCC VCCmax VCC GND SW2
+S11 VCCmax VCCmin VCC GND SW1
+W11 VCCmin 71 V11 I_SW1
+R41 91 81 5k
+B11 81 GND V=delay(v(71)-v(GND), 20n)
+MQ11 VO1 91 GND GND MOST1 l=2u w=9.7m
+*
+** CHANNEL 2 **
+D12 A2 62 DEMIT
+V12 62 K2 0
+R32 72 GND 1k
+S22 VCC VCCmax2 VCC GND SW2
+S12 VCCmax2 VCCmin2 VCC GND SW1
+W12 VCCmin2 72 V12 I_SW1
+R42 92 82 5k
+B12 82 GND V=delay(v(72)-v(GND), 20n)
+MQ12 VO2 92 GND GND MOST1 l=2u w=9.7m
+**
+.MODEL    DEMIT   D
++IS=1.69341E-12 RS=2.5 N=2.4  XTI=4
++EG=1.52436 CJO=1.80001E-11 VJ=0.75 M=0.5 FC=0.5
+.MODEL MOST1 NMOS (LEVEL=3 KP=25U VTO=2 RD=28 )
+.MODEL I_SW1 CSW (Roff=1e6 Ron=1 IT=4.9m IH=0.1m)
+.MODEL SW1 SW(Ron=0.1 Roff=1Meg Vt=2.6)
+.MODEL SW2 SW(Ron=1Meg Roff=0.1 Vt=5.6)
+.ENDS
+*$
+
+*---------------------------------------------------------------------
+
+**==================================================================*
+* Note:                                                             *
+* Altough models can be a useful tool in evaluating device          *
+* performance, they cannot model exact device performance           *
+* under all conditions, nor are they intended to replace            *
+* breadboarding for final verification!                             *
+*                                                                   *
+* Models provided by VISHAY Semiconductors GmbH are not             *
+* as fully representing all of the specifications and operating     *
+* characteristics of the semiconductor product to which the         *
+* model relates.                                                    *
+* The models describe the characteristics of typical devices.       *
+* In all cases, the current data sheet information for a given      *
+* device is the final design guideline and the only actual          *
+* performance specification.                                        *
+* VISHAY Semiconductors does not assume any liability arising       *
+* from the model use. VISHAY Semiconductors reserves the right to   *
+* change models without prior notice.				    *
+**==================================================================*
